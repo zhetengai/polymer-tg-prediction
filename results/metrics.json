@@ -1,0 +1,121 @@
+{
+  "provenance": {
+    "url": "https://zenodo.org/api/records/14980914/files/LAMALAB_CURATED_Tg_structured.csv/content",
+    "sha256": "c68ac28d00674b8ef708973d6967fe848b958942b32e6591ee2b5f2150efd586",
+    "bytes": 6024335
+  },
+  "cleaning": {
+    "raw_rows": 7367,
+    "raw_cols": 110,
+    "descriptor_features": 100,
+    "after_drop_missing_label": 7367,
+    "duplicate_psmiles_removed": 0,
+    "tg_out_of_range_removed": 0,
+    "clean_rows": 7367,
+    "tg_K": {
+      "min": 134.2,
+      "median": 410.1,
+      "mean": 417.1,
+      "max": 768.1
+    },
+    "feature_missing_cells": 0,
+    "train_rows": 5893,
+    "test_rows": 1474,
+    "features_after_variance_filter": 99
+  },
+  "metrics": {
+    "DummyMean": {
+      "MAE_K": 94.99,
+      "RMSE_K": 112.62,
+      "R2": -0.0022
+    },
+    "RandomForest": {
+      "MAE_K": 27.48,
+      "RMSE_K": 40.23,
+      "R2": 0.8721
+    },
+    "HistGradientBoosting": {
+      "MAE_K": 26.21,
+      "RMSE_K": 38.66,
+      "R2": 0.8819
+    }
+  },
+  "best_model": "HistGradientBoosting",
+  "worst_decile": {
+    "n": 147,
+    "Tg_median_K": 411.1,
+    "MAE_K": 90.69
+  },
+  "rest": {
+    "n": 1327,
+    "Tg_median_K": 403.1,
+    "MAE_K": 19.07
+  },
+  "contrast": {
+    "num_hbond_donors_sum_fullpolymerfeaturizer": {
+      "worst_decile_median": 0.0,
+      "rest_median": 0.0
+    },
+    "num_rotatable_bonds_sum_fullpolymerfeaturizer": {
+      "worst_decile_median": 6.0,
+      "rest_median": 8.0
+    },
+    "num_aromatic_rings_sum_fullpolymerfeaturizer": {
+      "worst_decile_median": 2.0,
+      "rest_median": 3.0
+    },
+    "molecular_weight_sum_fullpolymerfeaturizer": {
+      "worst_decile_median": 398.16,
+      "rest_median": 458.22
+    }
+  },
+  "by_tg_quartile": {
+    "(144.149, 325.15]": {
+      "n": 371.0,
+      "Tg_median_K": 288.1,
+      "MAE_K": 25.14
+    },
+    "(325.15, 403.15]": {
+      "n": 369.0,
+      "Tg_median_K": 363.1,
+      "MAE_K": 24.28
+    },
+    "(403.15, 502.025]": {
+      "n": 365.0,
+      "Tg_median_K": 453.1,
+      "MAE_K": 27.1
+    },
+    "(502.025, 768.15]": {
+      "n": 369.0,
+      "Tg_median_K": 554.1,
+      "MAE_K": 28.34
+    }
+  },
+  "by_source": {
+    "Nguyen": {
+      "n": 4.0,
+      "Tg_median_K": 264.0,
+      "MAE_K": 61.47
+    },
+    "Qiu": {
+      "n": 16.0,
+      "Tg_median_K": 542.6,
+      "MAE_K": 27.64
+    },
+    "GREA": {
+      "n": 1450.0,
+      "Tg_median_K": 403.1,
+      "MAE_K": 26.11
+    },
+    "Schrodinger": {
+      "n": 2.0,
+      "Tg_median_K": 329.5,
+      "MAE_K": 22.39
+    },
+    "Xie": {
+      "n": 2.0,
+      "Tg_median_K": 350.6,
+      "MAE_K": 17.71
+    }
+  }
+}
