@@ -1,0 +1,37 @@
+{
+  "method": "KMeans descriptor clustering + GroupShuffleSplit",
+  "seed": 42,
+  "requested_clusters": 50,
+  "actual_clusters": 50,
+  "random_split": {
+    "train_rows": 5893,
+    "test_rows": 1474,
+    "shared_clusters": 48,
+    "test_clusters": 48,
+    "test_rows_in_train_seen_clusters_pct": 100.0,
+    "metrics": {
+      "MAE_K": 26.21,
+      "RMSE_K": 38.66,
+      "R2": 0.8819
+    }
+  },
+  "cluster_split": {
+    "train_rows": 5881,
+    "test_rows": 1486,
+    "train_clusters": 40,
+    "test_clusters": 10,
+    "test_ratio": 0.2017,
+    "train_Tg_median_K": 408.15,
+    "test_Tg_median_K": 418.15,
+    "metrics": {
+      "MAE_K": 35.73,
+      "RMSE_K": 47.44,
+      "R2": 0.78
+    }
+  },
+  "delta_cluster_minus_random": {
+    "MAE_K": 9.52,
+    "RMSE_K": 8.78,
+    "R2": -0.1019
+  }
+}
