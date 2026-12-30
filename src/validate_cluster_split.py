@@ -6,6 +6,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from scipy.stats import ks_2samp
 from sklearn.cluster import KMeans
 from sklearn.impute import SimpleImputer
 from sklearn.preprocessing import RobustScaler
@@ -99,6 +100,20 @@ def evaluate(X, y, train_idx, test_idx):
     return result, pred
 
 
+def summarize_tg(values):
+    s = pd.Series(values)
+    return {
+        "n": int(s.size),
+        "mean_K": round(float(s.mean()), 2),
+        "std_K": round(float(s.std()), 2),
+        "min_K": round(float(s.min()), 2),
+        "q25_K": round(float(s.quantile(0.25)), 2),
+        "median_K": round(float(s.median()), 2),
+        "q75_K": round(float(s.quantile(0.75)), 2),
+        "max_K": round(float(s.max()), 2),
+    }
+
+
 def main():
 
     df, X, y = load_data()
@@ -174,6 +189,15 @@ def main():
             best_split = (train_idx, test_idx)
 
     cluster_train, cluster_test = best_split
+
+    tg_train = y.iloc[cluster_train]
+    tg_test = y.iloc[cluster_test]
+    ks = ks_2samp(tg_train, tg_test)
+    print("\n========== Tg分布检查 ==========")
+    print("训练集:", summarize_tg(tg_train))
+    print("测试集:", summarize_tg(tg_test))
+    print("KS statistic:", round(float(ks.statistic), 4))
+    print("KS p-value:", float(ks.pvalue))
 
     train_groups = set(groups[cluster_train])
     test_groups = set(groups[cluster_test])
