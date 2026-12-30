@@ -1,0 +1,212 @@
+{
+  "method": "GroupKFold",
+  "n_splits": 5,
+  "n_clusters": 50,
+  "unavailable_models": {},
+  "models": {
+    "HistGradientBoosting": {
+      "folds": [
+        {
+          "fold": 1,
+          "train_rows": 5894,
+          "test_rows": 1473,
+          "test_clusters": 9,
+          "MAE_K": 32.381102235293895,
+          "RMSE_K": 43.61949272206638,
+          "R2": 0.8391349464150006
+        },
+        {
+          "fold": 2,
+          "train_rows": 5894,
+          "test_rows": 1473,
+          "test_clusters": 9,
+          "MAE_K": 34.10424140181448,
+          "RMSE_K": 45.13317640349759,
+          "R2": 0.7811686253808603
+        },
+        {
+          "fold": 3,
+          "train_rows": 5892,
+          "test_rows": 1475,
+          "test_clusters": 11,
+          "MAE_K": 35.776653577617,
+          "RMSE_K": 49.06126914345052,
+          "R2": 0.7473443304298082
+        },
+        {
+          "fold": 4,
+          "train_rows": 5891,
+          "test_rows": 1476,
+          "test_clusters": 11,
+          "MAE_K": 36.799911981702316,
+          "RMSE_K": 51.102125973879424,
+          "R2": 0.8037628638158386
+        },
+        {
+          "fold": 5,
+          "train_rows": 5897,
+          "test_rows": 1470,
+          "test_clusters": 10,
+          "MAE_K": 34.85384976234126,
+          "RMSE_K": 46.82606522381167,
+          "R2": 0.8454576391017371
+        }
+      ],
+      "mean_std": {
+        "MAE_K": {
+          "mean": 34.78,
+          "std": 1.68
+        },
+        "RMSE_K": {
+          "mean": 47.15,
+          "std": 3.0
+        },
+        "R2": {
+          "mean": 0.8,
+          "std": 0.04
+        }
+      },
+      "pooled_oof_metrics": {
+        "MAE_K": 34.7842,
+        "RMSE_K": 47.2268,
+        "R2": 0.8244
+      }
+    },
+    "XGBoost": {
+      "folds": [
+        {
+          "fold": 1,
+          "train_rows": 5894,
+          "test_rows": 1473,
+          "test_clusters": 9,
+          "MAE_K": 31.96131706237793,
+          "RMSE_K": 42.403185627582126,
+          "R2": 0.8479811549186707
+        },
+        {
+          "fold": 2,
+          "train_rows": 5894,
+          "test_rows": 1473,
+          "test_clusters": 9,
+          "MAE_K": 33.0921630859375,
+          "RMSE_K": 44.0517384908076,
+          "R2": 0.7915298938751221
+        },
+        {
+          "fold": 3,
+          "train_rows": 5892,
+          "test_rows": 1475,
+          "test_clusters": 11,
+          "MAE_K": 35.862972259521484,
+          "RMSE_K": 48.89798502446829,
+          "R2": 0.7490233182907104
+        },
+        {
+          "fold": 4,
+          "train_rows": 5891,
+          "test_rows": 1476,
+          "test_clusters": 11,
+          "MAE_K": 37.056453704833984,
+          "RMSE_K": 51.81507504532947,
+          "R2": 0.7982491254806519
+        },
+        {
+          "fold": 5,
+          "train_rows": 5897,
+          "test_rows": 1470,
+          "test_clusters": 10,
+          "MAE_K": 35.28390121459961,
+          "RMSE_K": 47.71564434065362,
+          "R2": 0.8395300507545471
+        }
+      ],
+      "mean_std": {
+        "MAE_K": {
+          "mean": 34.65,
+          "std": 2.08
+        },
+        "RMSE_K": {
+          "mean": 46.98,
+          "std": 3.78
+        },
+        "R2": {
+          "mean": 0.81,
+          "std": 0.04
+        }
+      },
+      "pooled_oof_metrics": {
+        "MAE_K": 34.6524,
+        "RMSE_K": 47.1004,
+        "R2": 0.8253
+      }
+    },
+    "LightGBM": {
+      "folds": [
+        {
+          "fold": 1,
+          "train_rows": 5894,
+          "test_rows": 1473,
+          "test_clusters": 9,
+          "MAE_K": 32.090470551812174,
+          "RMSE_K": 42.917948031483434,
+          "R2": 0.8442678118196227
+        },
+        {
+          "fold": 2,
+          "train_rows": 5894,
+          "test_rows": 1473,
+          "test_clusters": 9,
+          "MAE_K": 33.55776739646044,
+          "RMSE_K": 44.640008322685226,
+          "R2": 0.7859248174189611
+        },
+        {
+          "fold": 3,
+          "train_rows": 5892,
+          "test_rows": 1475,
+          "test_clusters": 11,
+          "MAE_K": 35.73958378199997,
+          "RMSE_K": 48.73780721983147,
+          "R2": 0.7506648757285289
+        },
+        {
+          "fold": 4,
+          "train_rows": 5891,
+          "test_rows": 1476,
+          "test_clusters": 11,
+          "MAE_K": 35.730041582002656,
+          "RMSE_K": 49.89788262750685,
+          "R2": 0.8129027108434749
+        },
+        {
+          "fold": 5,
+          "train_rows": 5897,
+          "test_rows": 1470,
+          "test_clusters": 10,
+          "MAE_K": 33.33750832527923,
+          "RMSE_K": 45.246772277854774,
+          "R2": 0.8557062837275285
+        }
+      ],
+      "mean_std": {
+        "MAE_K": {
+          "mean": 34.09,
+          "std": 1.6
+        },
+        "RMSE_K": {
+          "mean": 46.29,
+          "std": 2.92
+        },
+        "R2": {
+          "mean": 0.81,
+          "std": 0.04
+        }
+      },
+      "pooled_oof_metrics": {
+        "MAE_K": 34.0925,
+        "RMSE_K": 46.3645,
+        "R2": 0.8307
+      }
+    }
+  }
+}
