@@ -1,0 +1,172 @@
+{
+  "model": "LightGBM_default",
+  "params": {
+    "n_estimators": 600,
+    "learning_rate": 0.05,
+    "num_leaves": 31
+  },
+  "folds": [
+    {
+      "fold": 1,
+      "rows": 1473,
+      "clusters": 9,
+      "features": 99,
+      "base_K": 410.81789484214306,
+      "MAE_K": 32.090470551812174
+    },
+    {
+      "fold": 2,
+      "rows": 1473,
+      "clusters": 9,
+      "features": 99,
+      "base_K": 417.1986941290862,
+      "MAE_K": 33.55776739646044
+    },
+    {
+      "fold": 3,
+      "rows": 1475,
+      "clusters": 11,
+      "features": 99,
+      "base_K": 405.7605387881232,
+      "MAE_K": 35.73958378199997
+    },
+    {
+      "fold": 4,
+      "rows": 1476,
+      "clusters": 11,
+      "features": 99,
+      "base_K": 423.4734792487545,
+      "MAE_K": 35.730041582002656
+    },
+    {
+      "fold": 5,
+      "rows": 1470,
+      "clusters": 10,
+      "features": 99,
+      "base_K": 428.1894660777913,
+      "MAE_K": 33.33750832527923
+    }
+  ],
+  "rows": 7367,
+  "mean_fold_MAE_K": 34.091074327510896,
+  "max_abs_prediction_diff_K": 0.0,
+  "max_abs_additivity_error_K": 2.5011104298755527e-12,
+  "spearman_rings_aromatic": 0.9513072478041626,
+  "spearman_rings_unit_mass": 0.8478304323406518,
+  "source_counts": {
+    "GREA": 7170,
+    "Qiu": 152,
+    "Xie": 21,
+    "Schrodinger": 15,
+    "Nguyen": 7,
+    "Uchicago": 2
+  },
+  "cases": {
+    "PS": {
+      "PSMILES": "[*]CC([*])c1ccccc1",
+      "polymer": "atactic polystyrene",
+      "source": "GREA",
+      "fold": 5,
+      "cluster": 35,
+      "n_measurements": 6,
+      "range_K": "305.0-382.0",
+      "reliability": "red",
+      "actual_K": 369.11,
+      "predicted_K": 370.50647496591654,
+      "error_K": 1.396474965916525,
+      "base_K": 428.1894660777913,
+      "top": [
+        {
+          "feature": "fullpolymerlevel.features.num_rings_sum_fullpolymerfeaturizer",
+          "value": 1.0,
+          "train_median": 4.0,
+          "shap_K": -50.53096357337646
+        },
+        {
+          "feature": "fullpolymerlevel.features.num_rotatable_bonds_sum_fullpolymerfeaturizer",
+          "value": 2.0,
+          "train_median": 8.0,
+          "shap_K": 44.30467826189322
+        },
+        {
+          "feature": "backbonelevel.features.sp2_carbon_count_sum_backbonefeaturizer",
+          "value": 0.0,
+          "train_median": 22.0,
+          "shap_K": -16.904394232925153
+        },
+        {
+          "feature": "fullpolymerlevel.features.topological_surface_area_sum_fullpolymerfeaturizer",
+          "value": 0.0,
+          "train_median": 74.76,
+          "shap_K": -16.200660619678278
+        },
+        {
+          "feature": "fullpolymerlevel.features.sp3_carbon_count_sum_fullpolymerfeaturizer",
+          "value": 2.0,
+          "train_median": 7.0,
+          "shap_K": 15.57821196785532
+        },
+        {
+          "feature": "backbonelevel.features.num_rings_sum_backbonefeaturizer",
+          "value": 0.0,
+          "train_median": 3.0,
+          "shap_K": -13.345098301764967
+        }
+      ],
+      "other_shap_K": -20.584764613879365
+    },
+    "PDMS": {
+      "PSMILES": "[*]O[Si]([*])(C)C",
+      "polymer": "Poly(dimethylsiloxane)",
+      "source": "GREA",
+      "fold": 5,
+      "cluster": 48,
+      "n_measurements": 4,
+      "range_K": "146.0-150.35",
+      "reliability": "gold",
+      "actual_K": 149.0,
+      "predicted_K": 323.70855657888296,
+      "error_K": 174.70855657888296,
+      "base_K": 428.1894660777913,
+      "top": [
+        {
+          "feature": "fullpolymerlevel.features.num_rings_sum_fullpolymerfeaturizer",
+          "value": 0.0,
+          "train_median": 4.0,
+          "shap_K": -60.458527196914254
+        },
+        {
+          "feature": "fullpolymerlevel.features.num_rotatable_bonds_sum_fullpolymerfeaturizer",
+          "value": 1.0,
+          "train_median": 8.0,
+          "shap_K": 49.63032480059758
+        },
+        {
+          "feature": "fullpolymerlevel.features.sp3_carbon_count_sum_fullpolymerfeaturizer",
+          "value": 4.0,
+          "train_median": 7.0,
+          "shap_K": 25.45423064540539
+        },
+        {
+          "feature": "fullpolymerlevel.features.single_bonds_sum_fullpolymerfeaturizer",
+          "value": 5.0,
+          "train_median": 17.0,
+          "shap_K": 20.649419386873156
+        },
+        {
+          "feature": "backbonelevel.features.sp2_carbon_count_sum_backbonefeaturizer",
+          "value": 0.0,
+          "train_median": 22.0,
+          "shap_K": -20.004124209537384
+        },
+        {
+          "feature": "fullpolymerlevel.features.topological_surface_area_sum_fullpolymerfeaturizer",
+          "value": 9.23,
+          "train_median": 74.76,
+          "shap_K": -18.5114882587378
+        }
+      ],
+      "other_shap_K": -101.24074466659533
+    }
+  }
+}

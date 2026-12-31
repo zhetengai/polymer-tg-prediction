@@ -83,6 +83,7 @@ def search_params(X, y, groups, n_splits, stage):
                   "learning_rate": learning_rate, "num_leaves": num_leaves}
         fold_maes = []
         for train_idx, valid_idx in splits:
+            assert set(groups[train_idx]).isdisjoint(groups[valid_idx]), "内层出现结构簇重叠"
             model = make_lgbm(params)
             model.fit(X.iloc[train_idx], y.iloc[train_idx])
             pred = model.predict(X.iloc[valid_idx])
@@ -145,7 +146,7 @@ def main():
             metrics = calculate_metrics(actual, pred)
             outer_results[name].append({
                 "fold": fold, "test_rows": len(test_idx),
-                "test_clusters": len(test_groups), **metrics})
+                "test_clusters": len(set(test_groups)), **metrics})
             oof_predictions[name][test_idx] = pred
             fold_predictions[name] = pred
             print(f"{name}: MAE={metrics['MAE_K']:.2f} | "
@@ -193,7 +194,7 @@ def main():
     print("\n结果已保存:")
     print("results/lightgbm_tuning.json")
     print("results/nested_cv_predictions.csv")
-    print("\n最终建议参数:", final_params)
+    print("\n全数据搜索最优参数（不作为独立验证或替换默认参数的依据）:", final_params)
 
 
 if __name__ == "__main__":

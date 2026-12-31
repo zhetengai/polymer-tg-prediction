@@ -3,3 +3,5 @@ scikit-learn
 requests
 xgboost
 lightgbm
+scipy
+matplotlib
