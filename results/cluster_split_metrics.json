@@ -20,6 +20,11 @@
     "test_rows": 1486,
     "train_clusters": 40,
     "test_clusters": 10,
+    "shared_clusters": 0,
+    "Tg_KS": {
+      "statistic": 0.08938553175440309,
+      "p_value": 1.0646280327030646e-08
+    },
     "test_ratio": 0.2017,
     "train_Tg_median_K": 408.15,
     "test_Tg_median_K": 418.15,

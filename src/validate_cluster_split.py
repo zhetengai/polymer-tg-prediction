@@ -260,6 +260,8 @@ def main():
             "test_rows": len(cluster_test),
             "train_clusters": len(train_groups),
             "test_clusters": len(test_groups),
+            "shared_clusters": len(train_groups & test_groups),
+            "Tg_KS": {"statistic": float(ks.statistic), "p_value": float(ks.pvalue)},
             "test_ratio": round(
                 len(cluster_test) / len(df), 4
             ),

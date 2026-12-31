@@ -73,6 +73,9 @@ def main() -> None:
         "max": round(float(df[LABEL].max()), 1),
     }
     log["feature_missing_cells"] = int(df[feature_cols].isna().sum().sum())
+    same_features = df[feature_cols].duplicated(keep=False)
+    log["unique_descriptor_vectors"] = len(df[feature_cols].drop_duplicates())
+    log["identical_descriptor_row_indices"] = np.flatnonzero(same_features).tolist()
 
     X, y = df[feature_cols], df[LABEL]
     X_tr, X_te, y_tr, y_te, idx_tr, idx_te = train_test_split(
@@ -96,8 +99,6 @@ def main() -> None:
             max_iter=600, learning_rate=0.05, max_depth=None,
             min_samples_leaf=10, random_state=SEED)),
     }
-    # 注: XGBoost/LightGBM 本机安装失败 (依赖包下载中断), 用 sklearn
-    # HistGradientBoosting 作为梯度提升实现, 接口与口径一致。
 
     results, preds = {}, {}
     for name, model in models.items():
@@ -133,6 +134,7 @@ def main() -> None:
     test["tg_bin"] = pd.qcut(test[LABEL], 4)
     by_tg = test.groupby("tg_bin", observed=True).apply(
         lambda g: pd.Series(profile(g)), include_groups=False)
+    by_tg["bias_K"] = test.groupby("tg_bin", observed=True)["err"].mean().round(2)
 
     key_feats = [c for c in feature_cols if any(k in c for k in
                  ["molecular_weight_sum_fullpolymer", "num_aromatic_rings_sum_fullpolymer",
@@ -169,26 +171,31 @@ def main() -> None:
         .sort_values("abs_err", ascending=False) \
         .to_csv(ROOT / "results" / "test_predictions.csv", index=False)
 
-    top5 = importance.head(5)
-    report = f"""# 一页报告：聚合物玻璃化转变温度 (Tg) 预测
+    top5_rows = "\n".join(
+        f"| `{r.feature.split('.')[-1]}` | {r.importance:.3f} |"
+        for r in importance.head(5).itertuples()
+    )
+    report = f"""# Step 0 · 聚合物 Tg 预测的随机划分基线
+
+本页记录单次随机划分。[项目总览](../README.md)给出结构簇验证、模型选择和折外误差。
 
 ## 问题
 只用重复单元结构描述符，能否预测聚合物实验 Tg？给材料筛选一个可复现的基线。
 
 ## 数据
-PolyMetriX Curated Tg 数据集（Zenodo DOI 10.5281/zenodo.14980914，CC BY 4.0，
-2026-12-29 下载）。原始 {log['raw_rows']} 条、{log['descriptor_features']} 个结构描述符
-（侧链/主链/整链三层）。清洗：标签缺失剔除后 {log['after_drop_missing_label']} 条，
-重复 PSMILES 去掉 {log['duplicate_psmiles_removed']} 条，Tg 超出 0–1000 K 去掉
-{log['tg_out_of_range_removed']} 条，最终 {log['clean_rows']} 条；
+使用 [PolyMetriX Curated Tg](https://doi.org/10.5281/zenodo.14980914)（CC BY 4.0）。
+原始 {log['raw_rows']} 条、{log['descriptor_features']} 个结构描述符，覆盖侧链、主链和完整重复单元。
+标签缺失剔除后 {log['after_drop_missing_label']} 条，重复 PSMILES 去掉
+{log['duplicate_psmiles_removed']} 条，Tg 不在 (0, 1000] K 范围内去掉
+{log['tg_out_of_range_removed']} 条，最终 {log['clean_rows']} 条。
+其中有 {log['unique_descriptor_vectors']} 种不同的描述符向量。保留 PSMILES 不同但向量相同的记录。
 Tg 中位数 {log['tg_K']['median']} K，范围 {log['tg_K']['min']}–{log['tg_K']['max']} K。
 
 ## 方法
 80/20 随机划分（seed=42，训练 {log['train_rows']} / 测试 {log['test_rows']}）。
-泄漏防控：meta 中由标签聚合的字段（tg_values、tg_range、std、reliability 等）
-全部排除；中位数填补与常量特征剔除只在训练集拟合，剔除后剩
-{log['features_after_variance_filter']} 个特征。模型：均值基线、随机森林（500 棵）、
-HistGradientBoosting（XGBoost 本机安装失败，用 sklearn 梯度提升替代）。
+排除所有 meta 字段，包括由标签聚合的 tg_values、tg_range、std 和 reliability。
+中位数填补与常量特征剔除只在训练集拟合，剔除后剩
+{log['features_after_variance_filter']} 个特征。随机森林使用 500 棵树。
 
 ## 结果（测试集）
 | 模型 | MAE (K) | RMSE (K) | R² |
@@ -197,21 +204,23 @@ HistGradientBoosting（XGBoost 本机安装失败，用 sklearn 梯度提升替�
 | 随机森林 | {results['RandomForest']['MAE_K']} | {results['RandomForest']['RMSE_K']} | {results['RandomForest']['R2']} |
 | HistGradientBoosting | {results['HistGradientBoosting']['MAE_K']} | {results['HistGradientBoosting']['RMSE_K']} | {results['HistGradientBoosting']['R2']} |
 
-随机森林 Top5 特征：{'; '.join(f"{r.feature.split('.')[-1]} ({r.importance:.3f})" for r in top5.itertuples())}。
+随机森林的不纯度重要性前五项见下表。这些分值不表示升温或降温的幅度。
+
+| 字段 | 重要性 |
+|---|---:|
+{top5_rows}
 
 ## 误差分析
-最优模型 {best} 误差最大 10% 样本 MAE {profile(worst)['MAE_K']} K，
-其余样本 {profile(rest)['MAE_K']} K；大误差样本 Tg 中位数 {profile(worst)['Tg_median_K']} K，
-其余 {profile(rest)['Tg_median_K']} K，大误差不集中于某一 Tg 段。分组看：
-各 Tg 四分位 MAE 在 24–28 K 之间较均匀，但有系统性回归均值偏差——
-最低四分位平均高估约 18 K、最高四分位平均低估约 19 K（明细见
-results/metrics.json）。即模型对极端刚性/极端柔性链的区分度不足，
-这与 Tg 由链刚性与分子间作用共同决定、描述符未含分子量和测试条件的物理图像一致。
+本次测试 MAE 最低的模型为 {best}。绝对误差最大的 {len(worst)} 条记录
+MAE 为 {profile(worst)['MAE_K']} K，其余记录为 {profile(rest)['MAE_K']} K。
+按测试集实验 Tg 分四组，最低组平均偏差为 {by_tg.iloc[0]['bias_K']:+.2f} K，
+最高组为 {by_tg.iloc[-1]['bias_K']:+.2f} K。正值表示高估，负值表示低估。
+详见[分组指标](../results/metrics.json)和[测试预测](../results/test_predictions.csv)。
 
 ## 局限
-随机划分会高估泛化（同族聚合物同时进训练/测试），下一步做骨架/聚类划分；
-描述符为数据集预计算，未含分子量与测试条件（DSC 升温速率等），
-同一聚合物不同来源 Tg 本身有散布；未做超参搜索。
+同一结构簇可以同时出现在随机训练集和测试集。这里比较了多个模型，
+单次测试分数也不能作为选模后的独立验证。重复单元质量描述符无法给出
+样品的实际链分子量，数据也缺少 DSC 升温速率等测试条件。
 """
     (ROOT / "reports" / "一页报告.md").write_text(report, encoding="utf-8")
     print("best:", best, "| report + results written")

@@ -1,0 +1,131 @@
+{
+  "scope": "Windows rerun of Steps 0 to 5 using the same data and splits. Original model scores are retained alongside this snapshot. Descriptor counts, quartile biases and the KS statistic were checked against the source and saved predictions.",
+  "baseline_commit": "b5127a3",
+  "data_sha256": "c68ac28d00674b8ef708973d6967fe848b958942b32e6591ee2b5f2150efd586",
+  "environment": {
+    "os": "Windows",
+    "python": "3.12.14",
+    "pandas": "3.1.2",
+    "numpy": "2.6.0",
+    "scikit-learn": "1.10.0",
+    "scipy": "1.18.1",
+    "lightgbm": "4.7.0",
+    "xgboost": "3.5.0",
+    "requests": "2.34.2",
+    "matplotlib": "3.11.2"
+  },
+  "thread_limits": {
+    "OMP_NUM_THREADS": 4,
+    "LOKY_MAX_CPU_COUNT": 4,
+    "OPENBLAS_NUM_THREADS": 1,
+    "MKL_NUM_THREADS": 1
+  },
+  "random_holdout_vs_random_fold_1": {
+    "shared_test_rows": 1474,
+    "max_abs_HGB_prediction_diff_K": 0.0
+  },
+  "random_forest_holdout": {
+    "archive": {
+      "MAE_K": 27.48,
+      "RMSE_K": 40.23,
+      "R2": 0.8721
+    },
+    "rerun": {
+      "MAE_K": 27.48,
+      "RMSE_K": 40.22,
+      "R2": 0.8722
+    }
+  },
+  "grouped_rerun_max_abs_prediction_change_K": {
+    "HistGradientBoosting": 0.0,
+    "LightGBM": 0.0,
+    "XGBoost": 63.916839599609375
+  },
+  "xgboost": {
+    "archive": {
+      "mean_std": {
+        "MAE_K": {
+          "mean": 34.65,
+          "std": 2.08
+        },
+        "RMSE_K": {
+          "mean": 46.98,
+          "std": 3.78
+        },
+        "R2": {
+          "mean": 0.81,
+          "std": 0.04
+        }
+      },
+      "pooled_oof_metrics": {
+        "MAE_K": 34.6524,
+        "RMSE_K": 47.1004,
+        "R2": 0.8253
+      },
+      "fold_MAE_K": [
+        31.96131706237793,
+        33.0921630859375,
+        35.862972259521484,
+        37.056453704833984,
+        35.28390121459961
+      ]
+    },
+    "rerun": {
+      "mean_std": {
+        "MAE_K": {
+          "mean": 34.29,
+          "std": 1.82
+        },
+        "RMSE_K": {
+          "mean": 46.76,
+          "std": 3.31
+        },
+        "R2": {
+          "mean": 0.81,
+          "std": 0.04
+        }
+      },
+      "pooled_oof_metrics": {
+        "MAE_K": 34.29,
+        "RMSE_K": 46.8511,
+        "R2": 0.8272
+      },
+      "fold_MAE_K": [
+        31.945693969726562,
+        32.7908935546875,
+        35.53742980957031,
+        36.16124725341797,
+        35.01078414916992
+      ]
+    },
+    "fold_1_openmp_threads_probe": {
+      "4": {
+        "MAE_K": 31.945693969726562,
+        "RMSE_K": 42.687189729381195,
+        "R2": 0.845937967300415
+      },
+      "1": {
+        "MAE_K": 32.249412536621094,
+        "RMSE_K": 43.0596013969119,
+        "R2": 0.843238115310669
+      }
+    },
+    "note": "Changing the OpenMP thread limit changes predictions here. Original package versions and thread settings were not recorded. No score-based selection."
+  },
+  "stable_recomputed_files": [
+    "cluster_split_metrics.json",
+    "cluster_split_predictions.csv",
+    "cv_metrics.json",
+    "cv_predictions.csv",
+    "lightgbm_tuning.json",
+    "nested_cv_predictions.csv",
+    "shap_importance.csv",
+    "shap_summary.json",
+    "error_analysis.json",
+    "error_by_cluster.csv",
+    "weighted_oof_predictions.csv",
+    "shap_global.png",
+    "shap_cases.png",
+    "error_by_tg.png"
+  ]
+}

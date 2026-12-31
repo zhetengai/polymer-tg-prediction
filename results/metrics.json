@@ -21,7 +21,12 @@
     "feature_missing_cells": 0,
     "train_rows": 5893,
     "test_rows": 1474,
-    "features_after_variance_filter": 99
+    "features_after_variance_filter": 99,
+    "unique_descriptor_vectors": 7366,
+    "identical_descriptor_row_indices": [
+      1789,
+      1807
+    ]
   },
   "metrics": {
     "DummyMean": {
@@ -73,22 +78,26 @@
     "(144.149, 325.15]": {
       "n": 371.0,
       "Tg_median_K": 288.1,
-      "MAE_K": 25.14
+      "MAE_K": 25.14,
+      "bias_K": 17.69
     },
     "(325.15, 403.15]": {
       "n": 369.0,
       "Tg_median_K": 363.1,
-      "MAE_K": 24.28
+      "MAE_K": 24.28,
+      "bias_K": 5.4
     },
     "(403.15, 502.025]": {
       "n": 365.0,
       "Tg_median_K": 453.1,
-      "MAE_K": 27.1
+      "MAE_K": 27.1,
+      "bias_K": -4.86
     },
     "(502.025, 768.15]": {
       "n": 369.0,
       "Tg_median_K": 554.1,
-      "MAE_K": 28.34
+      "MAE_K": 28.34,
+      "bias_K": -18.65
     }
   },
   "by_source": {
